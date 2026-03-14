@@ -11,6 +11,13 @@
     <label>Geom</label>
     <input type="number" name="geom" value="<?= $result[3] ?>" class="form-control">
 
+    <label for="">Type</label>
+    <select name="type_id"  class="form-control">
+        <?php  foreach (pg_fetch_all($types,PGSQL_ASSOC) as $t) {  ?>
+            <option <?php echo ($t['id'] == $result[4]) ? 'selected': '' ?> value="<?= $t['id'] ?>"><?= $t['libelle'] ?></option>
+        <?php } ?>
+    </select>
+
     <button type="submit" name = "submit" class="btn btn-primary">Modifier</button>
 
 </form>

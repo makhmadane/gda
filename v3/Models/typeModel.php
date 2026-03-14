@@ -13,6 +13,8 @@ class TypeModel{
         return $result;
     }
 
+    
+
 }
 
    

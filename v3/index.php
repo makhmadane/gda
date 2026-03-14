@@ -8,7 +8,7 @@
 
     $model = new CommunneModel();
     $modelType = new TypeModel();
-    $controller = new CommuneController($model);
+    $controller = new CommuneController($model, $modelType);
     $controllerType = new TypeController($modelType);
 
    if (isset($_GET['page'])) { 

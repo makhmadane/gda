@@ -20,9 +20,10 @@ class CommunneModel{
         return  pg_fetch_row($result);
     }
 
-    function addCommune($nom_commune,$population,$geom){
+    function addCommune($nom_commune,$population,$geom,$type_id){
         global $connexion;
-        $sql = "INSERT INTO commune(nom_commune,population,geom) values('$nom_commune',$population,$geom)" ;
+        $sql = "INSERT INTO commune(nom_commune,population,geom,id_type)
+         values('$nom_commune',$population,$geom, $type_id)" ;
         pg_query($connexion, $sql);
     }
 
@@ -33,7 +34,8 @@ class CommunneModel{
     }
 
     function getAllCommune(){
-        $sql = "SELECT * FROM commune " ;
+        $sql = "SELECT commune.id, commune.nom_commune,commune.population, commune.geom,
+         type.libelle  FROM commune  INNER JOIN  type  ON commune.id_type = type.id " ;
         global $connexion ;
         $result = pg_query($connexion, $sql);
         return $result;

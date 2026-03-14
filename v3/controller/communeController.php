@@ -2,9 +2,11 @@
 class CommuneController{
 
     private $model ;
+    private $modelType;
 
-    function __construct($model){
+    function __construct($model, $modelType){
         $this->model = $model;
+        $this->modelType = $modelType;
     }
 
 
@@ -14,6 +16,7 @@ class CommuneController{
     }
 
     function formulaireCommune(){
+        $types = $this->modelType->getAllType();
         require_once './view/commune/add.php'; //view
     }
 
@@ -22,7 +25,8 @@ class CommuneController{
         $nom_commune = $_POST['nom_commune'];
         $population = $_POST['population'];
         $geom = $_POST['geom'];
-         $this->model->addCommune($nom_commune,$population,$geom); //model
+        $type_id = $_POST['type_id'];
+        $this->model->addCommune($nom_commune,$population,$geom,$type_id); //model
         header('location:index.php');//view
     
     }
@@ -36,6 +40,8 @@ class CommuneController{
     function editCommune(){
         $id = $_GET['id'];
         $result = $this->model->getById($id); //MODEL
+        $types = $this->modelType->getAllType();
+        
         require_once './view/commune/edit.php';
     }
 

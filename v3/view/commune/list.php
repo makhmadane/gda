@@ -8,6 +8,7 @@
         <td>nom_commune</td>
         <td>population</td>
         <td>geom</td>
+        <td>Type</td>
         <td>Option</td>
     </tr>
 
@@ -19,6 +20,7 @@
         <td> <?=  $row['nom_commune'] ?> </td>
         <td> <?=  $row['population'] ?> </td>
         <td> <?=  $row['geom'] ?> </td>
+        <td> <?=  $row['libelle'] ?> </td>
         <td>
             <a class="btn btn-success" href="?page=edit&id=<?=  $row['id'] ?>">Modifier</a>
 
